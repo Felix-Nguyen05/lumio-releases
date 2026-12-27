@@ -10,10 +10,10 @@ Bản 1.0.0 cài bằng cáp với LumioFlasher. Cập nhật qua mạng ở kê
 
 | Máy | Bản phát hành | Tình trạng |
 |---|---|---|
-| Sunmi V1s Ver 1 | [v1.0.0](../../releases/tag/v1.0.0) | 1.0.0, chưa nạp thử trên máy thật |
-| Sunmi V1s Ver 2 | [v1.0.0](../../releases/tag/v1.0.0) | 1.0.0, bản thử trước khi phát hành đã chạy trên máy thật |
-| Sunmi P1 (4G) Ver 1 | [v1.0.0-p1-e1](../../releases/tag/v1.0.0-p1-e1) | 1.0.0, bản thử trước khi phát hành đã chạy trên máy thật |
-| Sunmi P1 (4G) Ver 2 | [v1.0.0-p1-h1](../../releases/tag/v1.0.0-p1-h1) | **Bản thử** 1.0.0, chưa nạp thử trên máy thật. Đọc ghi chú phát hành trước khi nạp |
+| Sunmi V1s Ver 1 | [v1.0.0](../../releases/tag/v1.0.0) | Chính thức 1.0.0, chưa nạp thử trên máy thật |
+| Sunmi V1s Ver 2 | [v1.0.0](../../releases/tag/v1.0.0) | Chính thức 1.0.0, đã chạy trên máy thật |
+| Sunmi P1 (4G) Ver 1 | [v1.0.0-p1-e1](../../releases/tag/v1.0.0-p1-e1) | Chính thức 1.0.0, bản dựng trước ngày phát hành đã chạy trên máy thật |
+| Sunmi P1 (4G) Ver 2 | [v1.0.0-p1-h1](../../releases/tag/v1.0.0-p1-h1) | Chính thức 1.0.0, đã nạp trên máy của khách và chạy tốt |
 
 ## Cách cài
 
@@ -40,10 +40,10 @@ Version 1.0.0 is installed by cable with LumioFlasher. Updates over the network 
 
 | Device | Release | Status |
 |---|---|---|
-| Sunmi V1s Ver 1 | [v1.0.0](../../releases/tag/v1.0.0) | 1.0.0, not installed on a real device yet |
-| Sunmi V1s Ver 2 | [v1.0.0](../../releases/tag/v1.0.0) | 1.0.0, a pre-release test build has run on a real device |
-| Sunmi P1 (4G) Ver 1 | [v1.0.0-p1-e1](../../releases/tag/v1.0.0-p1-e1) | 1.0.0, a pre-release test build has run on a real device |
-| Sunmi P1 (4G) Ver 2 | [v1.0.0-p1-h1](../../releases/tag/v1.0.0-p1-h1) | **Test release** 1.0.0, not installed on a real device yet. Read the release notes before you install |
+| Sunmi V1s Ver 1 | [v1.0.0](../../releases/tag/v1.0.0) | Official 1.0.0, not installed on a real device yet |
+| Sunmi V1s Ver 2 | [v1.0.0](../../releases/tag/v1.0.0) | Official 1.0.0, has run on a real device |
+| Sunmi P1 (4G) Ver 1 | [v1.0.0-p1-e1](../../releases/tag/v1.0.0-p1-e1) | Official 1.0.0, the build made before release day has run on a real device |
+| Sunmi P1 (4G) Ver 2 | [v1.0.0-p1-h1](../../releases/tag/v1.0.0-p1-h1) | Official 1.0.0, installed on a customer's device and runs well |
 
 ## How to install
 
