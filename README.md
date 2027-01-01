@@ -4,18 +4,20 @@
 
 Kho này chứa ROM, ứng dụng và dữ liệu cài sẵn **đã ký** của Lumio, bảng điều khiển nhà thông minh cho Home Assistant trên máy Sunmi V1s và Sunmi P1 (4G). Mã nguồn không công khai. Lumio là dự án độc lập, không liên kết với Sunmi.
 
-Bản mới nhất là **1.2.0**. Cài lần đầu bằng cáp với LumioFlasher. Máy đang chạy Lumio từ 1.0.0 trở lên cập nhật được qua mạng: trên màn, vào Cài đặt, mục Cập nhật, bấm Kiểm tra.
+Bản mới nhất là **1.2.1**. Cài lần đầu bằng cáp với LumioFlasher. Máy đang chạy Lumio từ 1.0.0 trở lên cập nhật được qua mạng: trên màn, vào Cài đặt, Máy và cập nhật, Cập nhật, bấm Kiểm tra.
 
-Trang giới thiệu và hướng dẫn: **[lumio.felixnguyen.tech](https://lumio.felixnguyen.tech/)** · [Cài Lumio bằng LumioFlasher](https://lumio.felixnguyen.tech/lumioflasher/) · [Nối với Home Assistant](https://lumio.felixnguyen.tech/home-assistant/) · [Máy hỗ trợ và cách biết Ver 1, Ver 2](https://lumio.felixnguyen.tech/may-ho-tro/) · [Có gì mới](https://lumio.felixnguyen.tech/co-gi-moi/)
+Dùng cùng Home Assistant thì cập nhật [tiện ích Lumio](https://github.com/Felix-Nguyen05/lumio-ha/releases/latest) lên 0.9.0 trước, rồi tới màn.
+
+Trang giới thiệu và hướng dẫn: **[lumio.felixnguyen.tech](https://lumio.felixnguyen.tech/)** · [Cài Lumio bằng LumioFlasher](https://lumio.felixnguyen.tech/lumioflasher/) · [Nối với Home Assistant](https://lumio.felixnguyen.tech/home-assistant/) · [Máy hỗ trợ và cách biết Ver 1, Ver 2](https://lumio.felixnguyen.tech/may-ho-tro/) · [Hướng dẫn từng tính năng](https://lumio.felixnguyen.tech/huong-dan/) · [Có gì mới](https://lumio.felixnguyen.tech/co-gi-moi/)
 
 ## Máy hỗ trợ
 
 | Máy | Bản phát hành | Tình trạng |
 |---|---|---|
-| Sunmi V1s Ver 1 | [v1.2.0](../../releases/tag/v1.2.0) | Chính thức, mới thử trong máy ảo, chưa chạy trên máy thật |
-| Sunmi V1s Ver 2 | [v1.2.0](../../releases/tag/v1.2.0) | Chính thức, đã chạy trên máy thật |
-| Sunmi P1 (4G) Ver 1 | [v1.2.0-p1-e1](../../releases/tag/v1.2.0-p1-e1) | Chính thức, mới thử trong máy ảo. Bản dựng trước 1.0.0 đã chạy trên máy thật |
-| Sunmi P1 (4G) Ver 2 | [v1.2.0-p1-h1](../../releases/tag/v1.2.0-p1-h1) | Chính thức, một máy thật đã lên bản này qua mạng, thời gian theo dõi còn ngắn |
+| Sunmi V1s Ver 1 | [v1.2.1](../../releases/tag/v1.2.1) | Chính thức, mới thử trong máy ảo, chưa chạy trên máy thật |
+| Sunmi V1s Ver 2 | [v1.2.1](../../releases/tag/v1.2.1) | Chính thức, đã chạy trên một máy thật, thời gian thử ngắn |
+| Sunmi P1 (4G) Ver 1 | [v1.2.1-p1-e1](../../releases/tag/v1.2.1-p1-e1) | Chính thức, đã chạy trên một máy thật, lên từ 1.2.0 qua mạng, thời gian thử ngắn |
+| Sunmi P1 (4G) Ver 2 | [v1.2.1-p1-h1](../../releases/tag/v1.2.1-p1-h1) | Chính thức, mới thử trong máy ảo. Bản 1.2.0 đã chạy trên một máy thật |
 
 ## Cách cài
 
@@ -36,18 +38,20 @@ Báo lỗi, góp ý: <https://felixnguyen.tech/gop-y-lumio/>
 
 This repository holds the **signed** ROMs, apps and starting data of Lumio, a smart home panel for Home Assistant on the Sunmi V1s and Sunmi P1 (4G). The source code is private. Lumio is an independent project and is not affiliated with Sunmi.
 
-The newest version is **1.2.0**. The first installation is by cable with LumioFlasher. A panel already on Lumio 1.0.0 or later can update over the network: on the panel, open Settings, then Update, and tap Check.
+The newest version is **1.2.1**. The first installation is by cable with LumioFlasher. A panel already on Lumio 1.0.0 or later can update over the network: on the panel, open Settings, Panel and updates, Updates, and tap Check.
 
-Website and guides: **[lumio.felixnguyen.tech](https://lumio.felixnguyen.tech/en/)** · [Install Lumio with LumioFlasher](https://lumio.felixnguyen.tech/en/lumioflasher/) · [Connect to Home Assistant](https://lumio.felixnguyen.tech/en/home-assistant/) · [Supported devices, Ver 1 or Ver 2](https://lumio.felixnguyen.tech/en/supported-devices/) · [What’s new](https://lumio.felixnguyen.tech/en/whats-new/)
+With Home Assistant, update the [Lumio integration](https://github.com/Felix-Nguyen05/lumio-ha/releases/latest) to 0.9.0 first, then the panel.
+
+Website and guides: **[lumio.felixnguyen.tech](https://lumio.felixnguyen.tech/en/)** · [Install Lumio with LumioFlasher](https://lumio.felixnguyen.tech/en/lumioflasher/) · [Connect to Home Assistant](https://lumio.felixnguyen.tech/en/home-assistant/) · [Supported devices, Ver 1 or Ver 2](https://lumio.felixnguyen.tech/en/supported-devices/) · [Guides for every feature](https://lumio.felixnguyen.tech/en/guides/) · [What’s new](https://lumio.felixnguyen.tech/en/whats-new/)
 
 ## Supported devices
 
 | Device | Release | Status |
 |---|---|---|
-| Sunmi V1s Ver 1 | [v1.2.0](../../releases/tag/v1.2.0) | Official, tested in a virtual machine only, not on a real device yet |
-| Sunmi V1s Ver 2 | [v1.2.0](../../releases/tag/v1.2.0) | Official, has run on a real device |
-| Sunmi P1 (4G) Ver 1 | [v1.2.0-p1-e1](../../releases/tag/v1.2.0-p1-e1) | Official, tested in a virtual machine only. A build made before 1.0.0 has run on a real device |
-| Sunmi P1 (4G) Ver 2 | [v1.2.0-p1-h1](../../releases/tag/v1.2.0-p1-h1) | Official, one real device has updated to it over the network, observed for a short time |
+| Sunmi V1s Ver 1 | [v1.2.1](../../releases/tag/v1.2.1) | Official, tested in a virtual machine only, not on a real device yet |
+| Sunmi V1s Ver 2 | [v1.2.1](../../releases/tag/v1.2.1) | Official, has run on one real device for a short time |
+| Sunmi P1 (4G) Ver 1 | [v1.2.1-p1-e1](../../releases/tag/v1.2.1-p1-e1) | Official, has run on one real device that updated from 1.2.0 over the network, for a short time |
+| Sunmi P1 (4G) Ver 2 | [v1.2.1-p1-h1](../../releases/tag/v1.2.1-p1-h1) | Official, tested in a virtual machine only. Version 1.2.0 has run on a real device |
 
 ## How to install
 
