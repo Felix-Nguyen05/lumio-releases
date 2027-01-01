@@ -4,16 +4,18 @@
 
 Kho này chứa ROM, ứng dụng và dữ liệu cài sẵn **đã ký** của Lumio, bảng điều khiển nhà thông minh cho Home Assistant trên máy Sunmi V1s và Sunmi P1 (4G). Mã nguồn không công khai. Lumio là dự án độc lập, không liên kết với Sunmi.
 
-Bản 1.0.0 cài bằng cáp với LumioFlasher. Cập nhật qua mạng ở kênh Ổn định chưa mở, cả ứng dụng lẫn hệ thống; Lumio sẽ mở sau khi thử đạt trên máy thật.
+Bản mới nhất là **1.2.0**. Cài lần đầu bằng cáp với LumioFlasher. Máy đang chạy Lumio từ 1.0.0 trở lên cập nhật được qua mạng: trên màn, vào Cài đặt, mục Cập nhật, bấm Kiểm tra.
+
+Trang giới thiệu và hướng dẫn: **[lumio.felixnguyen.tech](https://lumio.felixnguyen.tech/)** · [Cài Lumio bằng LumioFlasher](https://lumio.felixnguyen.tech/lumioflasher/) · [Nối với Home Assistant](https://lumio.felixnguyen.tech/home-assistant/) · [Máy hỗ trợ và cách biết Ver 1, Ver 2](https://lumio.felixnguyen.tech/may-ho-tro/) · [Có gì mới](https://lumio.felixnguyen.tech/co-gi-moi/)
 
 ## Máy hỗ trợ
 
 | Máy | Bản phát hành | Tình trạng |
 |---|---|---|
-| Sunmi V1s Ver 1 | [v1.0.0](../../releases/tag/v1.0.0) | Chính thức 1.0.0, chưa nạp thử trên máy thật |
-| Sunmi V1s Ver 2 | [v1.0.0](../../releases/tag/v1.0.0) | Chính thức 1.0.0, đã chạy trên máy thật |
-| Sunmi P1 (4G) Ver 1 | [v1.0.0-p1-e1](../../releases/tag/v1.0.0-p1-e1) | Chính thức 1.0.0, bản dựng trước ngày phát hành đã chạy trên máy thật |
-| Sunmi P1 (4G) Ver 2 | [v1.0.0-p1-h1](../../releases/tag/v1.0.0-p1-h1) | Chính thức 1.0.0, đã nạp trên máy của khách và chạy tốt |
+| Sunmi V1s Ver 1 | [v1.2.0](../../releases/tag/v1.2.0) | Chính thức, mới thử trong máy ảo, chưa chạy trên máy thật |
+| Sunmi V1s Ver 2 | [v1.2.0](../../releases/tag/v1.2.0) | Chính thức, đã chạy trên máy thật |
+| Sunmi P1 (4G) Ver 1 | [v1.2.0-p1-e1](../../releases/tag/v1.2.0-p1-e1) | Chính thức, mới thử trong máy ảo. Bản dựng trước 1.0.0 đã chạy trên máy thật |
+| Sunmi P1 (4G) Ver 2 | [v1.2.0-p1-h1](../../releases/tag/v1.2.0-p1-h1) | Chính thức, một máy thật đã lên bản này qua mạng, thời gian theo dõi còn ngắn |
 
 ## Cách cài
 
@@ -24,7 +26,7 @@ Bản 1.0.0 cài bằng cáp với LumioFlasher. Cập nhật qua mạng ở kê
 
 Tải tệp bằng tay thì so SHA-256 với `SHA256SUMS.txt` trong cùng bản phát hành. Không khớp thì xóa, đừng nạp.
 
-Cần hỗ trợ: <https://felixnguyen.tech>
+Báo lỗi, góp ý: <https://felixnguyen.tech/gop-y-lumio/>
 
 ---
 
@@ -34,16 +36,18 @@ Cần hỗ trợ: <https://felixnguyen.tech>
 
 This repository holds the **signed** ROMs, apps and starting data of Lumio, a smart home panel for Home Assistant on the Sunmi V1s and Sunmi P1 (4G). The source code is private. Lumio is an independent project and is not affiliated with Sunmi.
 
-Version 1.0.0 is installed by cable with LumioFlasher. Updates over the network on the Stable channel are not open yet, for the app or the system; Lumio will open them once they have passed testing on real devices.
+The newest version is **1.2.0**. The first installation is by cable with LumioFlasher. A panel already on Lumio 1.0.0 or later can update over the network: on the panel, open Settings, then Update, and tap Check.
+
+Website and guides: **[lumio.felixnguyen.tech](https://lumio.felixnguyen.tech/en/)** · [Install Lumio with LumioFlasher](https://lumio.felixnguyen.tech/en/lumioflasher/) · [Connect to Home Assistant](https://lumio.felixnguyen.tech/en/home-assistant/) · [Supported devices, Ver 1 or Ver 2](https://lumio.felixnguyen.tech/en/supported-devices/) · [What’s new](https://lumio.felixnguyen.tech/en/whats-new/)
 
 ## Supported devices
 
 | Device | Release | Status |
 |---|---|---|
-| Sunmi V1s Ver 1 | [v1.0.0](../../releases/tag/v1.0.0) | Official 1.0.0, not installed on a real device yet |
-| Sunmi V1s Ver 2 | [v1.0.0](../../releases/tag/v1.0.0) | Official 1.0.0, has run on a real device |
-| Sunmi P1 (4G) Ver 1 | [v1.0.0-p1-e1](../../releases/tag/v1.0.0-p1-e1) | Official 1.0.0, the build made before release day has run on a real device |
-| Sunmi P1 (4G) Ver 2 | [v1.0.0-p1-h1](../../releases/tag/v1.0.0-p1-h1) | Official 1.0.0, installed on a customer's device and runs well |
+| Sunmi V1s Ver 1 | [v1.2.0](../../releases/tag/v1.2.0) | Official, tested in a virtual machine only, not on a real device yet |
+| Sunmi V1s Ver 2 | [v1.2.0](../../releases/tag/v1.2.0) | Official, has run on a real device |
+| Sunmi P1 (4G) Ver 1 | [v1.2.0-p1-e1](../../releases/tag/v1.2.0-p1-e1) | Official, tested in a virtual machine only. A build made before 1.0.0 has run on a real device |
+| Sunmi P1 (4G) Ver 2 | [v1.2.0-p1-h1](../../releases/tag/v1.2.0-p1-h1) | Official, one real device has updated to it over the network, observed for a short time |
 
 ## How to install
 
@@ -54,4 +58,4 @@ Version 1.0.0 is installed by cable with LumioFlasher. Updates over the network 
 
 If you download the files yourself, compare their SHA-256 with `SHA256SUMS.txt` in the same release. If they differ, delete them and do not install.
 
-Support: <https://felixnguyen.tech>
+Report a problem: <https://felixnguyen.tech/en/lumio-feedback/>
