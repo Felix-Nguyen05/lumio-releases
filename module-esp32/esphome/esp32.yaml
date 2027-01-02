@@ -1,0 +1,3 @@
+# ESP32 DevKit 30 chân
+substitutions: {bo: esp32, uart: 2, ban: "0.2.1", chip: esp32, tx: "19", rx: "18", rmt: "192", a: "32", b: "33"}
+packages: {chung: !include {file: chung.yaml, vars: {chan: [32, 33, 25, 26, 27, 13, 23, 22, 21, 4]}}}

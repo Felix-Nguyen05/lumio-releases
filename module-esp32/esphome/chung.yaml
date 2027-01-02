@@ -1,0 +1,179 @@
+# Phần chung của phần mềm ESP32 cho Lumio. Một tệp dựng cho một loại bo, dùng cho mọi cách ghép: mọi món đều có sẵn trong đó, cấu hình
+# gửi qua dây (kênh 8, docs/hardware/module-protocol.md mục 11) nói món nào chạy, ở chân nào. Không Wi-Fi, không mật khẩu.
+# Chân ghi ở đây chỉ để ESPHome chịu dựng; lumio_plan đặt chân thật trước khi món nào khởi động.
+esphome:
+  name: lumio-${bo}
+  merge_warnings: false
+  friendly_name: Lumio Module
+  project:
+    name: lumio.module
+    version: ${ban}
+esp32:
+  variant: ${chip}
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+logger:
+  level: INFO
+external_components:
+  - source: components
+ota:
+  - platform: lumio_link
+    wire:
+      tx_pin: GPIO${tx}
+      rx_pin:
+        number: GPIO${rx}
+        inverted: true   # transistor của mạch đổi mức đảo tín hiệu
+      baud_rate: 57600
+      rx_buffer_size: 512
+safe_mode:
+  boot_is_good_after: 10min
+  boot_is_good_on_shutdown: false
+  storage: rtc  # through a crash, not through the plug being pulled: that is no crash, and who installs the module does it ten times
+  reboot_timeout: 15min  # new firmware takes two minutes
+i2c:
+  id: day_i2c
+  scan: false
+  sda: {number: "GPIO${a}", allow_other_uses: true}
+  scl: {number: "GPIO${b}", allow_other_uses: true}
+uart:
+  - id: day_bui
+    rx_pin: {id: c_bui, number: "GPIO${a}", allow_other_uses: true}
+    baud_rate: 9600
+  - id: day_radar
+    rx_pin: {id: c_radar_rx, number: "GPIO${a}", allow_other_uses: true}
+    tx_pin: {id: c_radar_tx, number: "GPIO${b}", allow_other_uses: true}
+    baud_rate: 256000
+    parity: NONE
+    stop_bits: 1
+one_wire:
+  - platform: gpio
+    id: day_ds
+    pin: {id: c_ds, number: "GPIO${a}", allow_other_uses: true}
+ld2410:
+  id: radar
+  uart_id: day_radar
+sensor:
+  - platform: sht3xd
+    id: m_sht30
+    i2c_id: day_i2c
+    address: 0x44
+    temperature: {id: sht30_t, name: sht30_temperature}
+    humidity: {id: sht30_h, name: sht30_humidity}
+  - platform: bme280_i2c
+    id: m_bme280
+    i2c_id: day_i2c
+    address: 0x76
+    temperature: {id: bme280_t, name: bme280_temperature}
+    humidity: {id: bme280_h, name: bme280_humidity}
+    pressure: {id: bme280_p, name: bme280_pressure}
+  - platform: bh1750
+    id: m_bh1750
+    i2c_id: day_i2c
+    name: bh1750
+  - platform: scd4x
+    id: m_scd41
+    i2c_id: day_i2c
+    co2: {id: scd41_co2, name: scd41}
+  - platform: pmsx003
+    id: m_pms5003
+    type: PMSX003
+    uart_id: day_bui
+    pm_2_5: {id: pms5003_pm, name: pms5003}
+  - platform: dallas_temp
+    id: m_ds18b20
+    one_wire_id: day_ds
+    name: ds18b20
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: radar
+    has_target: {id: ld2410_nguoi, name: ld2410}
+  - platform: gpio
+    id: m_leak
+    name: leak
+    pin: {id: c_leak, number: "GPIO${a}", inverted: true, allow_other_uses: true}
+  - &pir
+    platform: gpio
+    id: am312_1
+    name: am312_1
+    pin: {id: c_am312_1, number: "GPIO${a}", allow_other_uses: true}
+  - {<<: *pir, id: am312_2, name: am312_2, pin: {id: c_am312_2, number: "GPIO${a}", allow_other_uses: true}}
+  - {<<: *pir, id: am312_3, name: am312_3, pin: {id: c_am312_3, number: "GPIO${a}", allow_other_uses: true}}
+  - {<<: *pir, id: am312_4, name: am312_4, pin: {id: c_am312_4, number: "GPIO${a}", allow_other_uses: true}}
+  - &cua
+    platform: gpio
+    id: reed_1
+    name: reed_1
+    pin: {id: c_reed_1, number: "GPIO${a}", mode: {input: true, pullup: true}, allow_other_uses: true}
+    filters:
+      - delayed_on_off: 50ms
+  - {<<: *cua, id: reed_2, name: reed_2, pin: {id: c_reed_2, number: "GPIO${a}", mode: {input: true, pullup: true}, allow_other_uses: true}}
+  - {<<: *cua, id: reed_3, name: reed_3, pin: {id: c_reed_3, number: "GPIO${a}", mode: {input: true, pullup: true}, allow_other_uses: true}}
+  - {<<: *cua, id: reed_4, name: reed_4, pin: {id: c_reed_4, number: "GPIO${a}", mode: {input: true, pullup: true}, allow_other_uses: true}}
+  - {<<: *pir, id: touch_1, name: touch_1, pin: {id: c_touch_1, number: "GPIO${a}", allow_other_uses: true}}
+  - {<<: *pir, id: touch_2, name: touch_2, pin: {id: c_touch_2, number: "GPIO${a}", allow_other_uses: true}}
+  - {<<: *pir, id: touch_3, name: touch_3, pin: {id: c_touch_3, number: "GPIO${a}", allow_other_uses: true}}
+  - {<<: *pir, id: touch_4, name: touch_4, pin: {id: c_touch_4, number: "GPIO${a}", allow_other_uses: true}}
+light:
+  - platform: esp32_rmt_led_strip
+    id: dai_led
+    output_id: m_ws2812
+    name: ws2812
+    pin: {number: "GPIO${a}", allow_other_uses: true}
+    chipset: WS2812
+    channel_colors: GRB
+    num_leds: 8
+    rmt_symbols: ${rmt}
+switch:
+  - &dong_cat
+    platform: gpio
+    id: mosfet_1
+    name: mosfet_1
+    pin: {id: c_mosfet_1, number: "GPIO${a}", allow_other_uses: true}
+    restore_mode: ALWAYS_OFF
+  - {<<: *dong_cat, id: mosfet_2, name: mosfet_2, pin: {id: c_mosfet_2, number: "GPIO${a}", allow_other_uses: true}}
+  - {<<: *dong_cat, id: mosfet_3, name: mosfet_3, pin: {id: c_mosfet_3, number: "GPIO${a}", allow_other_uses: true}}
+  - {<<: *dong_cat, id: mosfet_4, name: mosfet_4, pin: {id: c_mosfet_4, number: "GPIO${a}", allow_other_uses: true}}
+output:
+  - platform: ledc
+    id: coi
+    pin: {id: c_coi, number: "GPIO${a}", allow_other_uses: true}
+rtttl:
+  id: nhac_coi
+  output: coi
+button:
+  - platform: template
+    id: m_buzzer
+    name: buzzer
+    on_press:
+      - rtttl.play: "bao:d=8,o=6,b=140:c,e,g"
+lumio_plan:
+  pins: ${chan}
+  uarts: ${uart}
+  parts:
+    - {kind: sht30, components: [day_i2c, m_sht30], things: [sht30_t, sht30_h], wire: "id(day_i2c).set_sda_pin(x[0]); id(day_i2c).set_scl_pin(x[1]);"}
+    - {kind: bme280, components: [day_i2c, m_bme280], things: [bme280_t, bme280_h, bme280_p], wire: "id(day_i2c).set_sda_pin(x[0]); id(day_i2c).set_scl_pin(x[1]);"}
+    - {kind: bh1750, components: [day_i2c, m_bh1750], things: [m_bh1750], wire: "id(day_i2c).set_sda_pin(x[0]); id(day_i2c).set_scl_pin(x[1]);"}
+    - {kind: scd41, components: [day_i2c, m_scd41], things: [scd41_co2], wire: "id(day_i2c).set_sda_pin(x[0]); id(day_i2c).set_scl_pin(x[1]);"}
+    - {kind: pms5003, components: [day_bui, m_pms5003], things: [pms5003_pm], wire: "id(c_bui).set_pin(gpio_num_t(x[0]));"}
+    - {kind: ld2410, components: [day_radar, radar], things: [ld2410_nguoi], wire: "id(c_radar_rx).set_pin(gpio_num_t(x[0])); id(c_radar_tx).set_pin(gpio_num_t(x[1]));"}
+    - {kind: ds18b20, components: [day_ds, m_ds18b20], things: [m_ds18b20], wire: "id(c_ds).set_pin(gpio_num_t(x[0]));"}
+    - {kind: leak, components: [m_leak], things: [m_leak], wire: "id(c_leak).set_pin(gpio_num_t(x[0]));"}
+    - {kind: ws2812, components: [dai_led, m_ws2812], things: [dai_led], wire: "id(m_ws2812).set_pin(x[0]);"}
+    - {kind: buzzer, components: [coi, nhac_coi], things: [m_buzzer], wire: "id(c_coi).set_pin(gpio_num_t(x[0]));"}
+    - {kind: am312, components: [am312_1], things: [am312_1], wire: "id(c_am312_1).set_pin(gpio_num_t(x[0]));"}
+    - {kind: am312, components: [am312_2], things: [am312_2], wire: "id(c_am312_2).set_pin(gpio_num_t(x[0]));"}
+    - {kind: am312, components: [am312_3], things: [am312_3], wire: "id(c_am312_3).set_pin(gpio_num_t(x[0]));"}
+    - {kind: am312, components: [am312_4], things: [am312_4], wire: "id(c_am312_4).set_pin(gpio_num_t(x[0]));"}
+    - {kind: reed, components: [reed_1], things: [reed_1], wire: "id(c_reed_1).set_pin(gpio_num_t(x[0]));"}
+    - {kind: reed, components: [reed_2], things: [reed_2], wire: "id(c_reed_2).set_pin(gpio_num_t(x[0]));"}
+    - {kind: reed, components: [reed_3], things: [reed_3], wire: "id(c_reed_3).set_pin(gpio_num_t(x[0]));"}
+    - {kind: reed, components: [reed_4], things: [reed_4], wire: "id(c_reed_4).set_pin(gpio_num_t(x[0]));"}
+    - {kind: touch, components: [touch_1], things: [touch_1], wire: "id(c_touch_1).set_pin(gpio_num_t(x[0]));"}
+    - {kind: touch, components: [touch_2], things: [touch_2], wire: "id(c_touch_2).set_pin(gpio_num_t(x[0]));"}
+    - {kind: touch, components: [touch_3], things: [touch_3], wire: "id(c_touch_3).set_pin(gpio_num_t(x[0]));"}
+    - {kind: touch, components: [touch_4], things: [touch_4], wire: "id(c_touch_4).set_pin(gpio_num_t(x[0]));"}
+    - {kind: mosfet, components: [mosfet_1], things: [mosfet_1], wire: "id(c_mosfet_1).set_pin(gpio_num_t(x[0]));"}
+    - {kind: mosfet, components: [mosfet_2], things: [mosfet_2], wire: "id(c_mosfet_2).set_pin(gpio_num_t(x[0]));"}
+    - {kind: mosfet, components: [mosfet_3], things: [mosfet_3], wire: "id(c_mosfet_3).set_pin(gpio_num_t(x[0]));"}
+    - {kind: mosfet, components: [mosfet_4], things: [mosfet_4], wire: "id(c_mosfet_4).set_pin(gpio_num_t(x[0]));"}
